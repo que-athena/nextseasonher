@@ -1,0 +1,15 @@
+{
+  "name": "Husband Material",
+  "short_name": "Husband Material",
+  "description": "Decide who he is before he shows up. Then let the evidence decide.",
+  "start_url": "husband-material-d1hvz2jj1ndy.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF5EE",
+  "theme_color": "#560000",
+  "icons": [
+    {"src": "hm-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "hm-icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "hm-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
