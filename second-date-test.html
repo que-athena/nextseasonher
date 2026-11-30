@@ -45,17 +45,17 @@ header.hero{background:var(--grad);color:var(--on-dark);padding:104px 0 92px;tex
 .hero .eyebrow{color:var(--blush);margin-bottom:26px}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,12vw,72px);line-height:1.02;letter-spacing:-.01em;color:var(--blush-light);margin:0 0 28px}
 .hero .sub{margin-top:22px;font-size:15px;font-weight:400;max-width:32ch;color:rgba(235,211,203,.85)}
-.share{padding:96px 0 0;text-align:center}
-.share h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,8vw,38px);line-height:1.1;color:var(--ink);margin:0 0 12px}
+.share{margin:56px 0 0;padding:44px 0 0;border-top:1px solid var(--line);text-align:center}
+.share h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,7.5vw,36px);line-height:1.12;color:var(--ink);margin:0 0 12px}
+.share-frame{position:relative;max-width:300px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--grad);box-shadow:0 24px 50px rgba(46,5,5,.28)}
+.share-frame img{display:block;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.share-frame img.ready{opacity:1}
+.share-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--blush);font-size:14px}
+.share-btns{display:flex;flex-direction:column;align-items:center;gap:12px;margin:28px auto 0;max-width:340px}
+.share-btns .btn{width:100%}
+.share-tip{font-size:13px;color:var(--soft);margin:14px auto 0;max-width:30ch}
+.part-head .progress{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--burgundy);margin:14px 0 0}
 .share .how{margin:0 auto 32px;max-width:32ch;color:var(--soft)}
-.share-card{max-width:340px;margin:0 auto;aspect-ratio:9/14;background:var(--grad);border-radius:24px;padding:36px 28px 30px;display:flex;flex-direction:column;text-align:center;color:var(--on-dark)}
-.share-card .eyebrow{color:var(--blush);margin:0}
-.share-card .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.share-card .score{font-family:var(--display);font-weight:800;font-size:76px;line-height:1;color:var(--blush-light);margin:0}
-.share-card .of{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--blush);margin:0}
-.share-card .verdict{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.12;color:var(--blush-light);margin:14px 0 0}
-.share-card .ask{font-size:17px;font-weight:500;margin:16px 0 0;color:var(--on-dark)}
-.share-card .foot{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--blush);margin:0}
 .hero p{font-family:var(--sans);font-weight:500;font-size:clamp(17px,4.6vw,20px);line-height:1.6;margin:0 auto;max-width:30ch;color:var(--on-dark)}
 
 .intro{padding:88px 0 24px;text-align:center}
@@ -125,6 +125,7 @@ section.part.blush .q{border-color:rgba(86,0,0,.14)}
 .pat{border-top:1px solid rgba(244,221,211,.2);padding:24px 0}
 .pat h4{font-family:var(--sans);font-weight:600;font-size:19px;color:var(--blush-light);margin:0 0 6px}
 .pat p{margin:0;color:var(--on-dark);font-size:16px}
+.mirror-out .close a{color:var(--blush);font-weight:600}
 .mirror-out .empty{text-align:center;color:rgba(235,211,203,.7);font-size:16px}
 .mirror-out .close{margin:28px 0 0;text-align:center;font-size:16px;font-weight:600;color:var(--blush)}
 
@@ -158,7 +159,7 @@ footer{margin:120px 0 0;padding:36px 0 calc(48px + env(safe-area-inset-bottom,0p
   body{background:#fff;font-size:11pt}
   header.hero{background:none;color:var(--ink);padding:0 0 10px;text-align:left;border-bottom:2px solid var(--burgundy)}
   .hero h1{color:var(--burgundy);font-size:26pt;margin:0 0 4px}.hero p{color:var(--soft);font-size:12pt;max-width:none;margin:0}
-  .intro,.actions,.reset,.next,footer,.gate,.yn button[aria-pressed="false"]{display:none!important}
+  .share,.intro,.actions,.reset,.next,footer,.gate,.yn button[aria-pressed="false"]{display:none!important}
   section.part,section.part.blush{padding:18px 0 0;margin:0;background:none;box-shadow:none;clip-path:none}.part-head{margin:0 0 6px;text-align:left}.part-head h2{font-size:18pt}.part-head p{display:none}
   .q,.q.small{padding:6px 0;break-inside:avoid}.q h3,.q.small h3{font-size:11pt;margin:0}.q .hint,.q .num,.bill{display:none}
   .yn button{border:0;background:none!important;color:var(--burgundy)!important;padding:0;max-width:none;flex:none;text-align:left}
@@ -260,48 +261,34 @@ footer{margin:120px 0 0;padding:36px 0 calc(48px + env(safe-area-inset-bottom,0p
       </form>
       <p class="fine">You'll also get emails from me about dating for marriage. Unsubscribe anytime.</p>
     </div>
+
+    <div class="share" id="shareSection" hidden>
+      <p class="eyebrow">Send it to the girls</p>
+      <h2 id="shareTitle">Your result, ready for your story</h2>
+      <p class="how">Post it and tag <strong>@nextseasonher</strong> so I can see what you decided. His name never shows.</p>
+      <div class="share-frame"><img id="shareImg" alt="Your Second Date Test result card" width="1080" height="1920"><p class="share-wait" id="shareWait">Making your card&hellip;</p></div>
+      <div class="share-btns">
+        <button type="button" class="btn" id="shareBtn">Share to my story</button>
+        <button type="button" class="btn ghost" id="dlBtn">Save the image</button>
+      </div>
+      <p class="share-tip">On your phone, you can also press and hold the card to save it.</p>
+    </div>
   </section>
 
   <section class="part blush lockable" aria-labelledby="herTitle">
     <div class="part-head">
       <p class="eyebrow">Part two · Her Mirror</p>
       <h2 id="herTitle">How did you show up?</h2>
-      <p>No score here. This part is for you, and it gets clearer over several dates.</p>
+      <p>No score here. Six quick questions about you, because the pattern is usually in how you show up too.</p>
+      <p class="progress" id="mProg">0 of 6 answered</p>
     </div>
 
     <div class="group">
-      <p class="group-title">Leading</p>
-      <div class="q small" data-q="m1"><h3>Did he ask you out and then say, "Let me know where you want to go and when"?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m2"><h3>Did he offer to assist you with getting there or getting home?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m3"><h3>Did you accept his help?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-    </div>
-
-    <div class="group">
-      <p class="group-title">Intentions</p>
-      <div class="q small" data-q="m4"><h3>Did he volunteer his readiness without you asking?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m5"><h3>When he shared his intentions, did your body feel reactive rather than settled?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m6"><h3>Do you want to go out with him again regardless of his intentions?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-    </div>
-
-    <div class="group">
-      <p class="group-title">Being known</p>
-      <div class="q small" data-q="m7"><h3>Did you feel resistance to him asking about you?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m8"><h3>When he asked about you, did you talk more about other people, like coworkers, family or exes?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-    </div>
-
-    <div class="group">
-      <p class="group-title">Receiving</p>
       <div class="q small" data-q="m9"><h3>Did you offer to pay?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m10"><h3>Did he allow you to pay?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m11"><h3>Did you feel odd about him paying?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m12"><h3>Did you feel like you would owe him something if he paid?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-    </div>
-
-    <div class="group">
-      <p class="group-title">After</p>
       <div class="q small" data-q="m13"><h3>Did you text him after the date?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m14"><h3>Did he ask you to?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
-      <div class="q small" data-q="m15"><h3>Did you feel butterflies after leaving him?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
+      <div class="q small" data-q="m12"><h3>Did you feel like you would owe him something if he paid?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
+      <div class="q small" data-q="m8"><h3>When he asked about you, did you talk more about other people, like coworkers, family or exes?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
+      <div class="q small" data-q="m6"><h3>Do you want to go out with him again regardless of his intentions?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
       <div class="q small" data-q="m16"><h3>Did you feel a strong desire to NOT see him again despite enjoying the date?</h3><div class="yn" role="group"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" data-v="n" aria-pressed="false">No</button></div></div>
     </div>
 
@@ -309,7 +296,7 @@ footer{margin:120px 0 0;padding:36px 0 calc(48px + env(safe-area-inset-bottom,0p
       <p class="eyebrow">What your mirror is showing</p>
       <h3>Her Mirror</h3>
       <div id="patterns"><p class="empty">Your patterns appear here as you answer.</p></div>
-      <p class="close">Patterns matter more than any one night. Notice what repeats.</p>
+      <p class="close">Patterns matter more than any one night. The full mirror, built from your own non-negotiables and tracked date after date, lives inside <a href="husband-material.html">Husband Material</a>.</p>
     </div>
   </section>
 
@@ -341,21 +328,6 @@ footer{margin:120px 0 0;padding:36px 0 calc(48px + env(safe-area-inset-bottom,0p
       <button type="button" class="btn ghost" id="saveBtn">Save my test as a PDF</button>
     </div>
     <div class="reset"><button type="button" id="resetBtn">Start a new date</button></div>
-  </section>
-
-  <section class="share lockable" id="shareSection" aria-labelledby="shareTitle" hidden>
-    <h2 id="shareTitle">Send it to the girls</h2>
-    <p class="how">Screenshot this card for the group chat 💄 Posting it to your story? Tag <strong>@nextseasonher</strong> so I can see what you decided.</p>
-    <div class="share-card on-dark" aria-label="Your Second Date Test result, ready to screenshot">
-      <p class="eyebrow">The Second Date Test</p>
-      <div class="mid">
-        <p class="score" id="shareScore">0</p>
-        <p class="of">out of 5</p>
-        <p class="verdict" id="shareVerdict"></p>
-        <p class="ask">Did he show up like a <span class="lip">husband</span>?</p>
-      </div>
-      <p class="foot">Take it yourself · @nextseasonher 🤎🍂</p>
-    </div>
   </section>
 
   <section class="next">
@@ -420,33 +392,34 @@ footer{margin:120px 0 0;padding:36px 0 calc(48px + env(safe-area-inset-bottom,0p
       else if(yes===3){v='One more date, eyes open.';t='Watch the questions he missed.';}
       else{v='Release him, kindly.';t="He may be a good man. He isn't showing up as your husband.";}
       document.getElementById('verdict').textContent=v;document.getElementById('verdictText').textContent=t;
-      document.getElementById('shareScore').textContent=yes;document.getElementById('shareVerdict').textContent=v;
+      if(!locked)queueCard(yes,v);
     }
     var n=[];
-    if(s.h1==='n'){ if(s.m1==='y'||s.m3==='n'){n.push("He didn't lead, and the plan or the getting there may have landed on you. Give him one more date with room to lead: don't pick the place, and accept his help.");} else if(s.m1||s.m3){n.push("He didn't lead, even with room to. Count that one.");} }
-    if(s.h2==='n'&&s.m4==='n'){n.push('His intentions were unclear, and you asked before he offered. Next time, let him bring it up.');}
-    if(s.h5==='n'&&s.m13==='y'&&s.m14==='n'){n.push("He didn't follow up, and you texted first. Give him the chance to pursue before you decide.");}
+    if(s.h1==='n'){n.push("He didn't lead. Next time, leave room for him to: don't pick the place, and accept his help.");}
+    if(s.h2==='n'){n.push('His intentions were unclear. Let him bring them up before you ask.');}
+    if(s.h5==='n'&&s.m13==='y'){n.push("He didn't follow up, and you texted first. Give him the chance to pursue before you decide.");}
     n.forEach(function(x){var li=document.createElement('li');li.textContent=x;notes.appendChild(li);});
   }
 
   var PATTERNS=[
-    {t:'Leading before he does',d:"You're doing his part: planning, paying or reaching out first. It can feel generous. It also keeps you in the girlfriend role.",
-      test:function(){return (s.m1==='y')+(s.m3==='n')+(s.m9==='y')+(s.m13==='y'&&s.m14==='n')>=2;}},
-    {t:'Difficulty receiving',d:"Being asked about, helped or paid for feels uncomfortable, or like a debt. A husband will want to give. Notice what makes receiving hard.",
-      test:function(){return (s.m7==='y')+(s.m11==='y')+(s.m12==='y')+(s.m3==='n')>=2;}},
+    {t:'Leading before he does',d:"You're doing his part: paying or reaching out first. It can feel generous. It also keeps you in the girlfriend role.",
+      test:function(){return s.m9==='y'||s.m13==='y';}},
+    {t:'Difficulty receiving',d:"Being paid for feels like a debt. A husband will want to give. Notice what makes receiving hard.",
+      test:function(){return s.m12==='y';}},
     {t:'Hiding behind other people',d:"When he asked about you, the story went to everyone else. He can't choose a woman he hasn't met.",
       test:function(){return s.m8==='y';}},
-    {t:'Wanting him past what he offers',d:"You'd see him again whatever his intentions, or they left your body unsettled. That's attraction outrunning your standard.",
-      test:function(){return s.m6==='y'&&(s.m4==='n'||s.m5==='y');}},
+    {t:'Wanting him past what he offers',d:"You'd see him again whatever his intentions. That's attraction outrunning your standard.",
+      test:function(){return s.m6==='y';}},
     {t:'Pulling away from the steady one',d:"You enjoyed the date and still want to run. Sometimes peace feels unfamiliar, so it reads as boring.",
       test:function(){return s.m16==='y';}}
   ];
   function renderMirror(){
     var box=document.getElementById('patterns'),hits=PATTERNS.filter(function(p){return p.test();}),answered=Object.keys(s).filter(function(k){return /^m/.test(k)&&s[k];}).length;
     box.innerHTML='';
+    var mp=document.getElementById('mProg');if(mp)mp.textContent=answered>=6?'All 6 answered':answered+' of 6 answered';
     if(!hits.length){
       var p=document.createElement('p');p.className='empty';
-      p.textContent=answered<16?'Your patterns appear here as you answer.':'Nothing stands out on this date. Keep checking across the next few.';
+      p.textContent=answered<6?'Your patterns appear here as you answer.':'Nothing stands out on this date. Keep checking across the next few.';
       box.appendChild(p);return;
     }
     hits.forEach(function(h){var d=document.createElement('div');d.className='pat';var a=document.createElement('h4');a.textContent=h.t;var b=document.createElement('p');b.textContent=h.d;d.appendChild(a);d.appendChild(b);box.appendChild(d);});
@@ -457,12 +430,61 @@ footer{margin:120px 0 0;padding:36px 0 calc(48px + env(safe-area-inset-bottom,0p
     var body='Hi Que,\n\nI took the Second Date Test and I\'d like to book The First Look.\n\n';
     if(s.who||s.when){body+='Date: '+(s.who||'')+(s.who&&s.when?', ':'')+(s.when||'')+'\n\n';}
     body+='HIM: '+yes+' of 5\n';keys.forEach(function(k){body+='- '+LABEL[k]+' '+yn(s[k])+'\n';});
-    body+='\nMY MIRROR\n';for(var i=1;i<=16;i++){body+='- '+LABEL['m'+i]+' '+yn(s['m'+i])+'\n';}
+    body+='\nMY MIRROR\n';['m9','m13','m12','m8','m6','m16'].forEach(function(k){body+='- '+LABEL[k]+' '+yn(s[k])+'\n';});
     var hits=PATTERNS.filter(function(p){return p.test();}).map(function(p){return p.t;});
     if(hits.length){body+='\nPatterns it showed: '+hits.join('; ')+'\n';}
     body+='\nA little about me and what I want help with:\n\n';
     var mb=document.getElementById('mailBtn');if(mb)mb.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('The First Look · DatingAsHer™')+'&body='+encodeURIComponent(body);
   }
+
+  /* ---------- story card ---------- */
+  var SHORT={h1:'He led',h2:'His intentions were clear',h3:'He was curious about me',h4:'He spoke with respect',h5:'He followed up on his own'};
+  var cardKey='',cardBlob=null,cardTimer=null;
+  function queueCard(yes,v){
+    var key=yes+'|'+v+'|'+['h1','h2','h3','h4','h5'].map(function(k){return s[k];}).join('');
+    if(key===cardKey)return;cardKey=key;clearTimeout(cardTimer);cardTimer=setTimeout(function(){drawCard(yes,v);},120);
+  }
+  function wrapLines(ctx,text,maxW){var words=text.split(' '),lines=[],line='';
+    words.forEach(function(w){var t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});if(line)lines.push(line);return lines;}
+  function drawCard(yes,v){
+    var fontsReady=(document.fonts&&document.fonts.load)?Promise.all(["800 100px 'Playfair Display'","400 100px 'Mr Dafoe'","600 40px 'Instrument Sans'","500 40px 'Instrument Sans'"].map(function(f){return document.fonts.load(f).catch(function(){});})):Promise.resolve();
+    fontsReady.then(function(){
+      var W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      var g=x.createLinearGradient(0,0,W*0.15,H);g.addColorStop(0,'#4A0404');g.addColorStop(.58,'#2E0505');g.addColorStop(1,'#190404');x.fillStyle=g;x.fillRect(0,0,W,H);
+      var r=x.createRadialGradient(W*.82,H*.06,0,W*.82,H*.06,W*1.05);r.addColorStop(0,'rgba(150,44,36,.55)');r.addColorStop(1,'rgba(150,44,36,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
+      var r2=x.createRadialGradient(W*.1,H*.9,0,W*.1,H*.9,W*.9);r2.addColorStop(0,'rgba(229,154,142,.16)');r2.addColorStop(1,'rgba(229,154,142,0)');x.fillStyle=r2;x.fillRect(0,0,W,H);
+      for(var i=0;i<14000;i++){x.fillStyle='rgba(255,235,225,'+(Math.random()*0.05)+')';x.fillRect(Math.random()*W,Math.random()*H,2,2);}
+      x.strokeStyle='rgba(244,221,211,.22)';x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
+      x.textAlign='center';x.textBaseline='alphabetic';
+      var sans="'Instrument Sans','Helvetica Neue',Arial,sans-serif",disp="'Playfair Display',Georgia,serif",scr="'Mr Dafoe','Brush Script MT',cursive";
+      x.fillStyle='#F4DDD3';x.font='600 30px '+sans;if('letterSpacing' in x)x.letterSpacing='9px';x.fillText('THE SECOND DATE TEST',W/2,250);if('letterSpacing' in x)x.letterSpacing='0px';
+      x.fillStyle='#EBD3CB';x.font='500 50px '+sans;x.fillText('Did he show up like a',W/2,350);
+      x.save();x.translate(W/2,520);x.rotate(-0.12);x.fillStyle='#E59A8E';x.font='400 170px '+scr;x.fillText('husband?',0,0);x.restore();
+      x.fillStyle='#F8E6DE';x.font='800 300px '+disp;var n=String(yes),nw=x.measureText(n).width;
+      x.font='800 110px '+disp;var ow=x.measureText('/5').width;var sx=W/2-(nw+ow+12)/2;
+      x.textAlign='left';x.font='800 300px '+disp;x.fillText(n,sx,860);x.fillStyle='rgba(248,230,222,.55)';x.font='800 110px '+disp;x.fillText('/5',sx+nw+12,860);x.textAlign='center';
+      x.fillStyle='#F8E6DE';x.font='800 78px '+disp;var vt=v.replace(/\.$/,''),lines=vt.indexOf(', ')>0?vt.split(', ').map(function(l,i,arr){return i<arr.length-1?l+',':l;}):wrapLines(x,vt,W-220),y=990;lines.forEach(function(l){x.fillText(l,W/2,y);y+=90;});
+      y+=40;var rowX=230,rowH=88;x.textAlign='left';
+      ['h1','h2','h3','h4','h5'].forEach(function(k){var ok=s[k]==='y',cy=y+rowH/2-14;
+        x.beginPath();x.arc(rowX,cy,26,0,Math.PI*2);if(ok){x.fillStyle='#E59A8E';x.fill();}else{x.strokeStyle='rgba(235,211,203,.55)';x.lineWidth=3;x.stroke();}
+        x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.strokeStyle=ok?'#2E0505':'rgba(235,211,203,.7)';x.beginPath();
+        if(ok){x.moveTo(rowX-12,cy+1);x.lineTo(rowX-3,cy+10);x.lineTo(rowX+13,cy-9);}else{x.moveTo(rowX-9,cy-9);x.lineTo(rowX+9,cy+9);x.moveTo(rowX+9,cy-9);x.lineTo(rowX-9,cy+9);}
+        x.stroke();x.fillStyle=ok?'#F8E6DE':'rgba(235,211,203,.6)';x.font='500 42px '+sans;x.fillText(SHORT[k],rowX+56,cy+15);y+=rowH;});
+      x.textAlign='center';
+      x.strokeStyle='rgba(244,221,211,.3)';x.lineWidth=2;x.beginPath();x.moveTo(W/2-90,y+20);x.lineTo(W/2+90,y+20);x.stroke();
+      x.fillStyle='#EBD3CB';x.font='500 38px '+sans;x.fillText('Take it yourself: DM me SECOND',W/2,y+92);
+      x.fillStyle='#F4DDD3';x.font='600 40px '+sans;x.fillText('@nextseasonher',W/2,y+150);
+      c.toBlob(function(b){cardBlob=b;var img=document.getElementById('shareImg');var u=URL.createObjectURL(b);img.onload=function(){img.classList.add('ready');var w=document.getElementById('shareWait');if(w)w.hidden=true;};img.src=u;},'image/png');
+    });
+  }
+  function cardFile(){return new File([cardBlob],'second-date-test.png',{type:'image/png'});}
+  function download(){if(!cardBlob)return;var a=document.createElement('a');a.href=URL.createObjectURL(cardBlob);a.download='second-date-test.png';document.body.appendChild(a);a.click();a.remove();}
+  document.getElementById('dlBtn').addEventListener('click',download);
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(!cardBlob)return;var f=cardFile();
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'The Second Date Test'}).catch(function(){});}
+    else download();
+  });
   document.getElementById('saveBtn').addEventListener('click',function(){window.print();});
   document.getElementById('gateForm').addEventListener('submit',function(ev){
     ev.preventDefault();
