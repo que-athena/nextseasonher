@@ -220,6 +220,9 @@
   .room .btn { text-align: center; margin-top: 10px; }
   .room .spacer { flex: 1; }
   .or { text-align: center; font-size: 13px; color: var(--muted); margin: 12px 0 2px; }
+  .save-spot { text-align: center; font-size: 14px; margin: 14px 0 0; line-height: 1.5; }
+  .save-spot a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .save-spot small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
   .bonus { background: var(--black); color: #fff; border-radius: 14px; padding: 20px 24px; margin: 26px 0 0; }
   .bonus b { color: var(--green); }
 
@@ -264,7 +267,7 @@
 <!-- PHASE BANNER: switches by itself -->
 <div class="banner">
   <div data-phase="founding"><strong>Girl, get your private room now!</strong> · You're seeing this before anyone else. Booking opens to everyone Nov 29.</div>
-  <div data-phase="early"><strong>Early Bird is open</strong> · Pay in full by Jan 15: $100 off, a private photo session and first pick of your Retreat BFF. Solo rooms are first come, first served.</div>
+  <div data-phase="early"><strong>Early Bird is open</strong> · Pay in full by Jan 15: $100 off, a private photo session and first pick of your Retreat BFF. Solo rooms are first come, first served. Not ready? <a href="https://link.fastpaydirect.com/payment-link/6b0c766a21a48a3872d2a4ee" style="color:inherit;text-decoration:underline">Save your spot with $100</a>.</div>
   <div data-phase="last"><strong>Last places</strong> · Deposits close Feb 1.</div>
   <div data-phase="final"><strong>Final places</strong> · Pay in full to book, until Mar 15.</div>
   <div data-phase="closed"><strong>Booking is closed</strong> · See you in Playa.</div>
@@ -467,6 +470,8 @@
         <p class="or" data-phase="founding early last">or hold it with a deposit</p>
         <!-- LINK: Shared room deposit, $600 + 4 x $323.75 -->
         <a class="btn outline" data-phase="founding early last" href="https://link.fastpaydirect.com/payment-link/6afcde8a906a8b62055d7626">$600 deposit · then 4 × $323.75</a>
+        <!-- LINK: Save Your Spot, $100, credited back with code DAHEARLYBIRD100 -->
+        <p class="save-spot" data-phase="founding early">Not ready for the full deposit? <a href="https://link.fastpaydirect.com/payment-link/6b0c766a21a48a3872d2a4ee">Save your spot with $100 for now</a><small>It comes off your deposit or Early Bird price. Finish booking by Jan 15.</small></p>
       </div>
 
       <div class="room">
@@ -490,6 +495,8 @@
         <p class="or" data-phase="founding early">or hold it with a deposit</p>
         <!-- LINK: Solo room deposit, $600 + 4 x $473.75 -->
         <a class="btn outline" data-phase="founding early" href="https://link.fastpaydirect.com/payment-link/6afce3ff21a48a3872d27031">$600 deposit · then 4 × $473.75</a>
+        <!-- LINK: Save Your Spot, $100, credited back with code DAHEARLYBIRD100 -->
+        <p class="save-spot" data-phase="founding early">Not ready for the full deposit? <a href="https://link.fastpaydirect.com/payment-link/6b0c766a21a48a3872d2a4ee">Save your spot with $100 for now</a><small>It comes off your deposit or Early Bird price. Finish booking by Jan 15.</small></p>
       </div>
     </div>
 
@@ -500,6 +507,7 @@
     <div class="summary">
       <ul>
         <li>Your $600 deposit holds your room. It's non-refundable unless the retreat doesn't go ahead.</li>
+        <li data-phase="founding early">Saving your spot with $100? It holds one of the 10 rooms until Jan 15 and comes off your deposit or Early Bird price. Finish booking by then, or the room goes back on sale. The $100 is non-refundable unless the retreat doesn't go ahead.</li>
         <li>The rest is split into 4 automatic payments, Feb 15 to Apr 1.</li>
         <li>If the retreat doesn't go ahead, you get every dollar back by Mar 1.</li>
         <li>Travel insurance is required.</li>
@@ -514,7 +522,7 @@
     <p class="eyebrow">How it works</p>
     <h2>From "I'm in" to Playa</h2>
     <ol class="steps">
-      <li><b>Book your room.</b> Pay in full or hold it with a $600 deposit.<span data-phase="founding early"> Pay in full by Jan 15 and the extras roll in: <span class="goodies">$100 off, a private photo session, first pick of your Retreat BFF and a spotlight feature.</span> <span class="vip">Basically, the VIP wristband.</span></span></li>
+      <li><b>Book your room.</b> Pay in full or hold it with a $600 deposit.<span data-phase="founding early"> Not ready yet? Save your spot with $100 until Jan 15.</span><span data-phase="founding early"> Pay in full by Jan 15 and the extras roll in: <span class="goodies">$100 off, a private photo session, first pick of your Retreat BFF and a spotlight feature.</span> <span class="vip">Basically, the VIP wristband.</span></span></li>
       <li><b>We confirm by Feb 28.</b> Once enough women book, you'll hear from us. Don't book flights until then.</li>
       <li><b>Book your flight.</b> We'll suggest a Charlotte to Cancún flight so most of the girls can fly together. Window seat negotiations are between y'all lol.</li>
       <li><b>Meet your roommate in March,</b> and the whole group at the virtual welcome party.</li>
@@ -529,6 +537,7 @@
     <p class="eyebrow">FAQ</p>
     <h2>Y'all keep asking</h2>
     <details><summary>What do we actually do in the workshops?</summary><p>Real work, the fun kind. Que walks you through your dating history without the frustration spiral: what keeps repeating, what you've been putting up with, and where you've been auditioning for the girlfriend role. Then you rebuild. You'll get clear on what you want from your man, update your non-negotiables, and learn the questions that show you who he is by the second date. You leave with a tan, a plan, and a new way to date.</p></details>
+    <details data-phase="founding early"><summary>What's the $100 Save Your Spot?</summary><p>The easy yes. $100 holds one of the 10 rooms until Jan 15. We'll email you a code that takes the $100 off your $600 deposit or your Early Bird pay-in-full price, so you never pay it twice. Finish booking by Jan 15, or the room goes back on sale and the $100 isn't refunded. If the retreat doesn't go ahead, you get it back.</p></details>
     <details><summary>Can I come by myself?</summary><p>Most women will. You'll meet the group at the virtual welcome party and in the group chat before you land, so nobody walks in a stranger. You'll leave with a group chat you don't want to mute.</p></details>
     <details><summary>Can I room with a friend?</summary><p>For sure. Book separately, then tell us who you're rooming with. Early Bird guests choose first.</p></details>
     <details><summary>Do I need to live in Charlotte?</summary><p>No. Most of the group comes from Charlotte, and every woman is welcome.</p></details>
