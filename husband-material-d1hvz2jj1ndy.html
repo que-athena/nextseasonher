@@ -621,7 +621,7 @@ R.home=function(){
   return h+'</div>';
  }
  var st=pathState(S.path),nx=st.next,np=nextPathOf(S.path);
- h+=photo(P.img,170,'path');
+ h+=photo('home',170,'home');
  h+='<div class="card dark"><div class="row" style="gap:18px;align-items:center;margin-bottom:20px"><span style="color:#F8E6DE">'+ring(st.done/st.total,76,'#E59A8E',st.done+'/'+st.total,'rgba(244,221,211,.15)')+'</span><div><p class="eyebrow" style="margin:0 0 4px">Your Dating Path</p><p class="display" style="font-size:24px;line-height:1.2;margin:0">'+esc(P.title)+'</p></div></div>'+
   (nx?'<p class="small" style="margin:0 0 6px;color:var(--lip-nude);font-weight:600;letter-spacing:.1em;text-transform:uppercase">Next · step '+(nx.i+1)+' of '+st.total+'</p><h3 style="font-size:21px">'+esc(nx.s.t)+'</h3><p style="margin:0 0 20px">'+esc(nx.s.why)+'</p><a class="btn wide" href="'+stepGo(nx.s)+'">Continue</a>':
    '<h3 style="font-size:21px">You did it. This path is done.</h3><p style="margin:0 0 18px">'+esc(P.after)+'</p>'+(np?'<button type="button" class="wide" data-act="pickpath" data-v="'+np+'">'+esc(PATHS[np].label)+'</button>':''))+
