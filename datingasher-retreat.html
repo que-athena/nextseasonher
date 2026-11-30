@@ -592,6 +592,28 @@
       if (today >= new Date(until[k].getAttribute('data-until'))) until[k].style.setProperty('display', 'none', 'important');
     }
   })();
+
+  // Sales tracking: if she arrived on a tracking link (?utm_source=...), remember it for 30 days
+  // and pass it to every payment button, so GHL records where the sale came from.
+  (function () {
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign'], tags = {}, found = false;
+    var q = new URLSearchParams(location.search);
+    keys.forEach(function (k) { if (q.get(k)) { tags[k] = q.get(k); found = true; } });
+    try {
+      if (found) localStorage.setItem('dah_utm', JSON.stringify({ t: tags, at: Date.now() }));
+      else {
+        var saved = JSON.parse(localStorage.getItem('dah_utm') || 'null');
+        if (saved && Date.now() - saved.at < 30 * 864e5) { tags = saved.t; found = true; }
+      }
+    } catch (e) {}
+    if (!found) return;
+    var links = document.querySelectorAll('a[href*="fastpaydirect.com/payment-link"]');
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].href);
+      for (var k in tags) u.searchParams.set(k, tags[k]);
+      links[i].href = u.toString();
+    }
+  })();
 </script>
 </body>
 </html>
