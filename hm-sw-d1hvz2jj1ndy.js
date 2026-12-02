@@ -1,4 +1,4 @@
-const CACHE='hm-v6';
+const CACHE='hm-v7';
 const FILES=['husband-material-d1hvz2jj1ndy.html','hm-d1hvz2jj1ndy.webmanifest','hm-icon-192.png','hm-icon-512.png','hm-icon-180.png','que-portrait.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
